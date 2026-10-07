@@ -1,11 +1,11 @@
-FROM node:lts-alpine3.23
-RUN apk add tzdata
+FROM node:lts-alpine
+RUN apk upgrade --no-cache && apk add --no-cache tzdata
 
 USER node
 WORKDIR /home/node
 
-ADD --chown=node:node ./package.json .
-RUN npm install
+COPY --chown=node:node package*.json ./
+RUN npm ci
 ADD --chown=node:node . .
 
 RUN mkdir -p /home/node/data
