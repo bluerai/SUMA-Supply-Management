@@ -1,5 +1,6 @@
-FROM node:lts-alpine
+FROM node:24-alpine
 RUN apk upgrade --no-cache && apk add --no-cache tzdata
+RUN npm install --global npm@12
 
 USER node
 WORKDIR /home/node
@@ -13,7 +14,7 @@ VOLUME /home/node/data
 
 ENV HTTP_PORT=80
 ENV HTTPS_PORT=443
-ENV SUMA_CONFIG=/home/node/data/config/
+ENV SUMA_CONFIG=/home/node/data/.secrets/
 ENV SUMA_BACKUP=/home/node/data/backup/
 ENV SUMA_DB=/home/node/data/SUMA.db
 ENV SUMA_KEYFILE=server.key

@@ -8,7 +8,7 @@ import { join } from 'path';
 import { log } from '../modules/log.js';
 
 
-const SUMA_CONFIG = process.env.SUMA_CONFIG || "../config";
+const SUMA_CONFIG = process.env.SUMA_CONFIG || "../.secrets";
 fs.ensureDirSync(SUMA_CONFIG, (error, exists) => {
   if (error) { errorLogger(error); process.exit(1) }
 })
