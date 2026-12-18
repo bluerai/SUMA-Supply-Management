@@ -15,7 +15,6 @@ import { evaluateCronJob, databaseBackupCronJob } from './modules/cron.js';
 
 const app = express();
 
-const HTTP_PORT = parseInt(process.env.HTTP_PORT) || 80;
 const HTTPS_PORT = parseInt(process.env.HTTPS_PORT) || 443;
 
 app.set('view engine', 'pug');
@@ -59,13 +58,6 @@ if (HTTPS_PORT >= 0) {
     });
   }
 }
-
-if (HTTP_PORT >= 0) {
-  app.listen(HTTP_PORT, () => {
-    log(`Http-Server is listening to http://${getLocalIp()}:${HTTP_PORT}`)
-  })
-}
-
 
 
 //==== Helper ================================================================
