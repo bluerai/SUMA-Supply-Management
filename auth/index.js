@@ -8,13 +8,13 @@ import { join } from 'path';
 import { log } from '../modules/log.js';
 
 
-const SUMA_CONFIG = process.env.SUMA_CONFIG || "../.secrets";
-fs.ensureDirSync(SUMA_CONFIG, (error, exists) => {
+const SUMA_SECRETS = process.env.SUMA_SECRETS || "./.secrets";
+fs.ensureDirSync(SUMA_SECRETS, (error, exists) => {
   if (error) { errorLogger(error); process.exit(1) }
 })
 
 export let JWT = {};
-const authfile = join(SUMA_CONFIG, "jwt.json");
+const authfile = join(SUMA_SECRETS, "jwt.json");
 try {
   if (fs.existsSync(authfile)) {
     JWT = fs.readJsonSync(authfile)
@@ -32,7 +32,7 @@ try {
 export const JWT_KEY = JWT.key;
 export const JWT_DURATION = JWT.duration;
 
-const USERSFILE = join(SUMA_CONFIG, "users.json");
+const USERSFILE = join(SUMA_SECRETS, "users.json");
 
 //==== Actions ==================================================
 

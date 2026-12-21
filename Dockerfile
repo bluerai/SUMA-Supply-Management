@@ -13,7 +13,7 @@ RUN mkdir -p /home/node/data
 VOLUME /home/node/data
 
 ENV HTTPS_PORT=443
-ENV SUMA_CONFIG=/home/node/data/.secrets/
+ENV SUMA_SECRETS=/home/node/data/.secrets/
 ENV SUMA_BACKUP=/home/node/data/backup/
 ENV SUMA_DB=/home/node/data/SUMA.db
 ENV SUMA_KEYFILE=server.key

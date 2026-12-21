@@ -43,22 +43,22 @@ if (log.isLevelEnabled('debug')) {
   log.debug(`Cron: Next databaseBackupJob: ${databaseBackupCronJob.nextDate().toISO()}`);
 }
 
-if (HTTPS_PORT >= 0) {
-  const keyfile = join(process.env.SUMA_CONFIG, process.env.SUMA_KEYFILE);
-  const certfile = join(process.env.SUMA_CONFIG, process.env.SUMA_CERTFILE);
-  if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
+const keyfile = join(process.env.SUMA_SECRETS, process.env.SUMA_KEYFILE);
+const certfile = join(process.env.SUMA_SECRETS, process.env.SUMA_CERTFILE);
 
-    //key + Cert vorhanden, also https, 
-    const options = {
-      key: fs.readFileSync(keyfile),
-      cert: fs.readFileSync(certfile),
-    };
-    https.createServer(options, app).listen(HTTPS_PORT, () => {
-      log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
-    });
-  }
+log(keyfile);
+
+if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
+
+  //key + Cert vorhanden, also https, 
+  const options = {
+    key: fs.readFileSync(keyfile),
+    cert: fs.readFileSync(certfile),
+  };
+  https.createServer(options, app).listen(HTTPS_PORT, () => {
+    log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
+  });
 }
-
 
 //==== Helper ================================================================
 

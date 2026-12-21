@@ -143,3 +143,4 @@ logs
 .vscode
 data/
 data2/
+.secrets/

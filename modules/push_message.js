@@ -4,7 +4,7 @@ import fs from 'fs-extra';
 import { log } from './log.js'
 import { join } from 'path';
 
-const messagingfile = join(process.env.SUMA_CONFIG, "pushover.json");
+const messagingfile = join(process.env.SUMA_SECRETS, "pushover.json");
 
 class PushMessage {
   constructor(credentials) {
